@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================
+           CARD CONTAINER
+           Wrapper for multiple cards or single card
+           ============================================ */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: stretch;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* ============================================
+           CARD COMPONENT
+           Reusable card structure - copy this entire
+           section in HTML to create new cards
+           ============================================ */
+        .card {
+            width: 100%;
+            max-width: 350px;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: left;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Card Header Section */
+        .card__header {
+            margin-bottom: 20px;
+        }
+
+        .card__title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .card__price {
+            font-size: 20px;
+            color: #28a745;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        /* Card Body Section */
+        .card__body {
+            flex-grow: 1;
+            margin-bottom: 25px;
+        }
+
+        .card__features {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .card__feature-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .card__feature-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Card Footer Section */
+        .card__footer {
+            margin-top: auto;
+        }
+
+        .card__button {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .card__button:hover {
+            background: #0056b3;
+        }
+
+        .card__button:active {
+            transform: translateY(1px);
+        }
+
+        /* Optional: Card Modifier Classes for Variations */
+        .card--highlighted {
+            border: 2px solid #007bff;
+            transform: scale(1.05);
+        }
+
+        .card__button--primary {
+            background: #28a745;
+        }
+
+        .card__button--primary:hover {
+            background: #218838;
+        }
+
+        /* Tablet styles */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .card {
+                max-width: 400px;
+                padding: 35px;
+            }
+
+            .card__title {
+                font-size: 26px;
+            }
+
+            .card__price {
+                font-size: 22px;
+            }
+        }
+
+        /* Mobile styles */
+        @media (max-width: 767px) {
+            body {
+                padding: 15px;
+            }
+
+            .cards-container {
+                gap: 20px;
+            }
+
+            .card {
+                max-width: 100%;
+                padding: 25px 20px;
+            }
+
+            .card__title {
+                font-size: 22px;
+                margin-bottom: 12px;
+            }
+
+            .card__price {
+                font-size: 18px;
+                margin-bottom: 18px;
+            }
+
+            .card__feature-item {
+                padding: 10px 0;
+            }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .cards-container {
+                gap: 15px;
+            }
+
+            .card {
+                padding: 20px 15px;
+            }
+
+            .card__title {
+                font-size: 20px;
+            }
+
+            .card__price {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================
+         CARDS CONTAINER
+         Wraps all card components
+         ============================================ -->
+    <div class="cards-container">
+
+        <!-- ============================================
+             CARD TEMPLATE - COPY THIS ENTIRE SECTION
+             TO CREATE A NEW CARD
+             ============================================
+             
+             HOW TO CUSTOMIZE:
+             
+             1. TITLE: Change the text inside <h2 class="card__title">
+             2. PRICE: Change the text inside <p class="card__price">
+             3. FEATURES: Add/remove <li> items inside <ul class="card__features">
+             4. BUTTON TEXT: Change text inside <button class="card__button">
+             5. HIGHLIGHT: Add class "card--highlighted" to .card div for emphasis
+             6. BUTTON STYLE: Add class "card__button--primary" for green button
+             
+             ============================================ -->
+
+        <!-- Card 1: Basic Plan -->
+        <article class="card">
+            <header class="card__header">
+                <!-- CUSTOMIZE: Change "Basic Plan" to your desired title -->
+                <h2 class="card__title">Basic Plan</h2>
+                <!-- CUSTOMIZE: Change "$9.99 /month" to your desired price -->
+                <p class="card__price">$9.99 /month</p>
+            </header>
+
+            <div class="card__body">
+                <!-- CUSTOMIZE: Add or remove <li> items to change features list -->
+                <ul class="card__features">
+                    <li class="card__feature-item">1 GB Storage</li>
+                    <li class="card__feature-item">Basic Support</li>
+                    <li class="card__feature-item">All Core Features</li>
+                </ul>
+            </div>
+
+            <footer class="card__footer">
+                <!-- CUSTOMIZE: Change "Start Trial" to your desired button text -->
+                <!-- CUSTOMIZE: Add class "card__button--primary" for green button -->
+                <button class="card__button">Start Trial</button>
+            </footer>
+        </article>
+
+        <!-- Card 2: Pro Plan (Example of reusing the card structure) -->
+        <article class="card card--highlighted">
+            <header class="card__header">
+                <h2 class="card__title">Pro Plan</h2>
+                <p class="card__price">$19.99 /month</p>
+            </header>
+
+            <div class="card__body">
+                <ul class="card__features">
+                    <li class="card__feature-item">10 GB Storage</li>
+                    <li class="card__feature-item">Priority Support</li>
+                    <li class="card__feature-item">Advanced Features</li>
+                    <li class="card__feature-item">Email Integration</li>
+                </ul>
+            </div>
+
+            <footer class="card__footer">
+                <button class="card__button">Get Started</button>
+            </footer>
+        </article>
+
+        <!-- Card 3: Enterprise Plan (Another example) -->
+        <article class="card">
+            <header class="card__header">
+                <h2 class="card__title">Enterprise Plan</h2>
+                <p class="card__price">$49.99 /month</p>
+            </header>
+
+            <div class="card__body">
+                <ul class="card__features">
+                    <li class="card__feature-item">Unlimited Storage</li>
+                    <li class="card__feature-item">24/7 Support</li>
+                    <li class="card__feature-item">All Features</li>
+                    <li class="card__feature-item">Custom Integration</li>
+                    <li class="card__feature-item">Dedicated Manager</li>
+                </ul>
+            </div>
+
+            <footer class="card__footer">
+                <button class="card__button card__button--primary">Contact Sales</button>
+            </footer>
+        </article>
+
+        <!-- ============================================
+             TO ADD MORE CARDS:
+             1. Copy any card section above (from <article> to </article>)
+             2. Paste it inside .cards-container
+             3. Customize the content as needed
+             ============================================ -->
+
+    </div>
+
+</body>
+
+</html>
